@@ -9,6 +9,8 @@ keywords = ['Muse', 'Hermes Agent', 'AI Agent 框架', '子代理', '連接器']
 image = '/image/cover-muse-agent-framework.jpg'
 +++
 
+![Muse 實測紀錄](/image/cover-muse-agent-framework.jpg)
+
 ## 前言
 
 本人最近在用 Muse。
