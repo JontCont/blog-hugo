@@ -6,7 +6,7 @@ description = 'Muse 實測紀錄：雲端 Agent 框架架構拆解，系統資�
 categories = ['AI工具']
 tags = ['Muse', 'Hermes', 'Agent', 'AI工具']
 keywords = ['Muse', 'Hermes Agent', 'AI Agent 框架', '子代理', '連接器']
-image = '/image/cover-muse-agent-framework.webp'
+image = '/image/cover-muse-agent-framework.jpg'
 +++
 
 ## 前言
