@@ -178,6 +178,16 @@ enableRobotsTXT = true
     title    = '覺得這篇技術筆記對你有幫助嗎？'
     subtitle = '如果這篇文章幫你省下了 Debug 與爬文的時間，歡迎請我喝杯咖啡，支持我持續產出高品質的 .NET、Azure 與 AI 實戰筆記！'
 
+  [params.promo]
+    enabled     = true
+    badge       = '✨ 推薦創作者'
+    title       = '星之森｜Tikita'
+    description = '偶爾發糖，偶爾發刀，偶爾讓男主角懷疑人生。每個 AI 角色與互動世界都值得探索！'
+    inviteCode  = 'H3OY2A'
+    url         = 'https://tikita.ai/zh-TW/creator/H3OY2A'
+    avatar      = 'https://auth.tikita.ai/storage/v1/object/public/avatars/character-library/d3dd9266-24ba-4c4f-bf20-b1b4ab04b731/user-d6964a06-56bf-4e39-aafb-648beedfd9d8.webp'
+    buttonText  = '前往 Tikita 探索'
+
   [params.footer]
     since      = 2021
     customText = ''

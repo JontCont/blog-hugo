@@ -152,6 +152,39 @@
         </div>
       </section>
 
+      {{/* Promo Card (Tikita Creator) */}}
+      {{- with site.Params.promo -}}
+        {{- if .enabled -}}
+          <section class="sidebar-card sidebar-card--promo" aria-label="{{ .title }}">
+            <div class="sidebar-promo">
+              {{- with .badge -}}
+                <span class="sidebar-promo__badge">{{ . }}</span>
+              {{- end -}}
+              <div class="sidebar-promo__header">
+                {{- with .avatar -}}
+                  <img class="sidebar-promo__avatar" src="{{ . }}" alt="{{ $.Site.Params.promo.title }}" width="52" height="52" loading="lazy" decoding="async">
+                {{- end -}}
+                <div class="sidebar-promo__meta">
+                  <h3 class="sidebar-promo__title">{{ .title }}</h3>
+                  {{- with .inviteCode -}}
+                    <span class="sidebar-promo__code">邀請碼：<code>{{ . }}</code></span>
+                  {{- end -}}
+                </div>
+              </div>
+              {{- with .description -}}
+                <p class="sidebar-promo__desc">{{ . }}</p>
+              {{- end -}}
+              <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="sidebar-promo__btn">
+                <span>{{ .buttonText | default "前往探索" }}</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7"/><path d="M7 7h10v10"/>
+                </svg>
+              </a>
+            </div>
+          </section>
+        {{- end -}}
+      {{- end -}}
+
       {{/* Categories */}}
       <section class="sidebar-card">
         <h3>{{ T "postCategories" }}</h3>
