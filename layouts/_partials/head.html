@@ -39,6 +39,13 @@
 <meta name="google-site-verification" content="kC4C8zMlZAqH0bZNs83WLxiyjm79-5Ehg_CN6NaPiYY">
 <title>{{ $pageTitle }}</title>
 <link rel="canonical" href="{{ .Permalink }}">
+{{ $feedFormats := where .AlternativeOutputFormats "Name" "in" (slice "rss" "atom" "RSS" "ATOM") }}
+{{ if not $feedFormats }}
+  {{ $feedFormats = where site.Home.AlternativeOutputFormats "Name" "in" (slice "rss" "atom" "RSS" "ATOM") }}
+{{ end }}
+{{ range $feedFormats }}
+<link rel="{{ .Rel }}" {{ printf "type=%q" .MediaType.Type | safeHTMLAttr }} href="{{ .Permalink }}" title="{{ site.Title }} ({{ .Name | upper }})">
+{{ end }}
 <meta property="og:title" content="{{ $pageTitle }}">
 <meta property="og:description" content="{{ $pageDesc }}">
 <meta property="og:url" content="{{ .Permalink }}">

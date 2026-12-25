@@ -1,0 +1,39 @@
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+{{- $pages := partial "feed/resolve-items.html" . -}}
+{{- $lastBuild := now -}}
+{{- with index $pages 0 -}}
+  {{- $meta := partial "feed/item-meta.html" . -}}
+  {{- $lastBuild = $meta.updated -}}
+{{- end }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ printf "%s on %s" .Title site.Title }}{{ end }}</title>
+    <link>{{ .Permalink }}</link>
+    <description>{{ if .IsHome }}{{ site.Params.description | default site.Title }}{{ else }}{{ printf "Recent content in %s on %s" .Title site.Title }}{{ end }}</description>
+    <generator>Hugo</generator>
+    {{- with site.Language.Locale }}
+    <language>{{ . }}</language>
+    {{- end }}
+    <lastBuildDate>{{ $lastBuild.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
+    {{- with .OutputFormats.Get "RSS" }}
+    <atom:link href="{{ .Permalink }}" rel="self" {{ printf "type=%q" .MediaType.Type | safeHTMLAttr }} />
+    {{- end }}
+    {{- range $pages }}
+      {{- $meta := partial "feed/item-meta.html" . }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+      <guid isPermaLink="true">{{ .Permalink }}</guid>
+      <description>{{ $meta.summary }}</description>
+      {{- range .GetTerms "categories" }}
+      <category>{{ .LinkTitle }}</category>
+      {{- end }}
+      {{- if $meta.imageURL }}
+      <media:content url="{{ $meta.imageURL }}" medium="image" type="{{ $meta.imageType }}" />
+      <enclosure url="{{ $meta.imageURL }}" type="{{ $meta.imageType }}" length="0" />
+      {{- end }}
+    </item>
+    {{- end }}
+  </channel>
+</rss>

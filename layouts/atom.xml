@@ -1,0 +1,49 @@
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+{{- $pages := partial "feed/resolve-items.html" . -}}
+{{- $feedUpdated := now -}}
+{{- with index $pages 0 -}}
+  {{- $meta := partial "feed/item-meta.html" . -}}
+  {{- $feedUpdated = $meta.updated -}}
+{{- end }}
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ printf "%s on %s" .Title site.Title }}{{ end }}</title>
+  {{- with site.Params.description }}
+  <subtitle>{{ . }}</subtitle>
+  {{- end }}
+  <link rel="alternate" type="text/html" href="{{ .Permalink }}" />
+  {{- with .OutputFormats.Get "ATOM" }}
+  <link rel="self" {{ printf "type=%q" .MediaType.Type | safeHTMLAttr }} href="{{ .Permalink }}" />
+  {{- end }}
+  <id>{{ .Permalink }}</id>
+  <updated>{{ $feedUpdated.Format "2006-01-02T15:04:05Z07:00" | safeHTML }}</updated>
+  {{- with site.Params.author.name }}
+  <author>
+    <name>{{ . }}</name>
+  </author>
+  {{- end }}
+  <generator uri="https://gohugo.io/" version="{{ hugo.Version }}">Hugo</generator>
+  {{- range $pages }}
+    {{- $meta := partial "feed/item-meta.html" . }}
+    {{- $itemAuthor := .Params.author | default site.Params.author.name }}
+  <entry>
+    <title>{{ .Title }}</title>
+    <link rel="alternate" type="text/html" href="{{ .Permalink }}" />
+    <id>{{ .Permalink }}</id>
+    <published>{{ .Date.Format "2006-01-02T15:04:05Z07:00" | safeHTML }}</published>
+    <updated>{{ $meta.updated.Format "2006-01-02T15:04:05Z07:00" | safeHTML }}</updated>
+    {{- with $itemAuthor }}
+    <author>
+      <name>{{ . }}</name>
+    </author>
+    {{- end }}
+    {{- range .GetTerms "categories" }}
+    <category term="{{ .LinkTitle }}" />
+    {{- end }}
+    <summary type="text">{{ $meta.summary }}</summary>
+    {{- if $meta.imageURL }}
+    <media:content url="{{ $meta.imageURL }}" medium="image" type="{{ $meta.imageType }}" />
+    <link rel="enclosure" href="{{ $meta.imageURL }}" type="{{ $meta.imageType }}" />
+    {{- end }}
+  </entry>
+  {{- end }}
+</feed>

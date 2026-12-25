@@ -1,0 +1,43 @@
+{{- $summary := "" -}}
+{{- with .Description -}}
+  {{- $summary = . -}}
+{{- else -}}
+  {{- $summary = .Summary | plainify | truncate 300 -}}
+{{- end -}}
+{{- $summary = $summary | replaceRE "\\s+" " " | strings.TrimSpace -}}
+
+{{- $imageURL := "" -}}
+{{- $imageType := "" -}}
+{{- with .Params.image -}}
+  {{- $raw := strings.TrimSpace . -}}
+  {{- if or (strings.HasPrefix $raw "http://") (strings.HasPrefix $raw "https://") -}}
+    {{- $imageURL = $raw -}}
+  {{- else -}}
+    {{- $imageURL = (strings.TrimPrefix "/" $raw) | absURL -}}
+  {{- end -}}
+  {{- $cleanPath := index (split $raw "?") 0 -}}
+  {{- $cleanPath = index (split $cleanPath "#") 0 -}}
+  {{- $ext := strings.TrimPrefix "." (lower (path.Ext $cleanPath)) -}}
+  {{- $mimeMap := dict
+    "jpg" "image/jpeg"
+    "jpeg" "image/jpeg"
+    "png" "image/png"
+    "webp" "image/webp"
+    "gif" "image/gif"
+    "avif" "image/avif"
+    "svg" "image/svg+xml"
+  -}}
+  {{- $imageType = index $mimeMap $ext | default "image/jpeg" -}}
+{{- end -}}
+
+{{- $updated := .Date -}}
+{{- if and (not .Lastmod.IsZero) (gt .Lastmod .Date) -}}
+  {{- $updated = .Lastmod -}}
+{{- end -}}
+
+{{- return (dict
+  "summary" $summary
+  "imageURL" $imageURL
+  "imageType" $imageType
+  "updated" $updated
+) -}}

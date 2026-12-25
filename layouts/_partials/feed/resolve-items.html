@@ -1,0 +1,15 @@
+{{- $pages := slice -}}
+{{- if .IsHome -}}
+  {{- $mainSections := site.Params.mainSections | default (slice "posts") -}}
+  {{- $pages = where site.RegularPages "Section" "in" $mainSections -}}
+{{- else -}}
+  {{- $pages = where .Pages "Kind" "page" -}}
+{{- end -}}
+{{- $pages = where $pages "Params.noindex" "ne" true -}}
+{{- $pages = $pages.ByDate.Reverse -}}
+{{- $limit := site.Config.Services.RSS.Limit -}}
+{{- if le $limit 0 -}}
+  {{- $limit = 20 -}}
+{{- end -}}
+{{- $pages = $pages | first $limit -}}
+{{- return $pages -}}
