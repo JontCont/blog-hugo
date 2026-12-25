@@ -108,3 +108,8 @@ comments: false
 - 📸 **Instagram**：[點選我](https://www.instagram.com/johncons_rd/)
 - 🧵 **Threads**：[點選我](https://www.threads.com/@johncons_rd)
 - 📘 **Facebook**：[點選我](https://www.facebook.com/john.conte.749662/)
+
+---
+
+✨ **特別推薦｜AI 角色與故事創作**  
+喜歡互動故事與 AI 角色創作的話，歡迎逛逛 **[星之森｜Tikita](https://tikita.ai/zh-TW/creator/H3OY2A)**（好友邀請碼：`H3OY2A`），一起探索各種發糖又發刀的奇幻世界！
